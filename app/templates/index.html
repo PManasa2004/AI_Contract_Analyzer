@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Contract Compliance</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background-color: #f4f4f9; 
+        }
+        h1 { color: #333; text-align: center; }
+        form { text-align: center; margin-bottom: 20px; }
+        input[type="file"] { margin-right: 10px; }
+        button { padding: 6px 12px; border: none; background-color: #5A9; color: white; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #48a; }
+        .message { color: red; margin-top: 10px; text-align: center; }
+        .container { max-width: 1000px; margin: auto; }
+        .clause-card { 
+            background: #fff; 
+            padding: 15px 20px; 
+            margin-bottom: 15px; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+            word-wrap: break-word;
+        }
+        summary { font-weight: bold; font-size: 1.1em; cursor: pointer; }
+        ul { padding-left: 20px; margin: 5px 0; }
+        .risk { 
+            display: inline-block; 
+            padding: 3px 8px; 
+            margin: 2px; 
+            border-radius: 5px; 
+            font-size: 0.9em; 
+            color: #fff; 
+        }
+        .HIPAA { background-color: #6c5ce7; }
+        .GDPR { background-color: #00b894; }
+        .OTHER { background-color: #fdcb6e; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Contract Compliance Analyzer</h1>
+
+        <!-- Upload form -->
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".pdf,.docx" required>
+            <button type="submit">Upload & Analyze</button>
+        </form>
+
+        <!-- Error message -->
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <!-- Display output -->
+        {% if output %}
+            <h2>Detected Clauses & Risks</h2>
+            {% for clause, details in output.items() %}
+                <div class="clause-card">
+                    <details open>
+                        <summary>{{ clause }}</summary>
+                        
+                        <strong>Sentences:</strong>
+                        <ul>
+                            {% for sentence in details.sentences %}
+                                <li>{{ loop.index }}. {{ sentence }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        <strong>Entities:</strong>
+                        <ul>
+                            {% for entity in details.entities %}
+                                <li>{{ loop.index }}. {{ entity }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        <strong>Risks Detected:</strong>
+                        {% if details.risks %}
+                            <div>
+                                {% for risk in details.risks %}
+                                    {% if risk == 'HIPAA' %}
+                                        <span class="risk HIPAA">{{ risk }}</span>
+                                    {% elif risk == 'GDPR' %}
+                                        <span class="risk GDPR">{{ risk }}</span>
+                                    {% else %}
+                                        <span class="risk OTHER">{{ risk }}</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p>None</p>
+                        {% endif %}
+
+                    </details>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</body>
+</html>
+
+
+
+
